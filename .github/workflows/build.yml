@@ -12,7 +12,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: unzip -q '*.zip' && cd WidgetMaker && gradle assembleDebug
+      - run: |
+          unzip -q '*.zip'
+          cd WidgetMaker
+          sed -i '/^import android.text/a import android.content.ClipboardManager;' app/src/main/java/app/widgetmaker/MainActivity.java
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: apk
